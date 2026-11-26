@@ -3,14 +3,18 @@ import { join } from "node:path";
 
 const MAX_CHARS = 160;
 
-// Round 1 baseline finalist (A5) — pending Generation-2/3 championship promotion
+// Gen-3 Grand Champion (103 pure ASCII bytes, zero trailing newline)
 const PATCH_NOTE =
-  "v1.9.4: Capped hangnail tear recursion at 3mm; pulling one loose strip of cuticle will no longer unzip the user past the elbow.";
+  'v1.0.8: Handshake handler no longer overwrites the incoming name buffer with "do not forget this name".';
 
 function validatePatchNote(text: string): void {
   const charCount = [...text].length;
+  const byteCount = Buffer.byteLength(text, "utf8");
   if (charCount < 1 || charCount > MAX_CHARS) {
     throw new Error(`Patch note length ${charCount} outside 1..${MAX_CHARS}`);
+  }
+  if (byteCount !== charCount) {
+    throw new Error(`Expected pure ASCII output, got ${byteCount} bytes for ${charCount} chars`);
   }
   if (text.trim().length === 0) {
     throw new Error("Patch note must not be whitespace only");
